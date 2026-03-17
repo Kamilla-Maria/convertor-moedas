@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Moedas | Real Time</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="hello-kitty-decoration top-left">🎀</div>
+            <div class="hello-kitty-decoration top-right">💗</div>
+            <div class="header-content">
+                <div class="emoji-bow">🎀</div>
+                <h1>💱 Conversor de Moedas</h1>
+                <div class="emoji-bow">🎀</div>
+                <p class="subtitle">✨ Taxas em Tempo Real ✨</p>
+            </div>
+            <div class="hello-kitty-decoration bottom-left">💖</div>
+            <div class="hello-kitty-decoration bottom-right">🎀</div>
+        </header>
+
+        <!-- Main Card -->
+        <main class="converter-card">
+            <!-- Section 1: Input Value -->
+            <section class="input-section">
+                <label for="amount">💰 Valor a Converter:</label>
+                <div class="input-wrapper">
+                    <span class="currency-prefix">💵</span>
+                    <input 
+                        type="number" 
+                        id="amount" 
+                        placeholder="Digite o valor..." 
+                        min="0" 
+                        step="0.01"
+                    >
+                </div>
+            </section>
+
+            <!-- Section 2: Currency Selection -->
+            <section class="currency-section">
+                <div class="currency-group">
+                    <label for="fromCurrency">De:</label>
+                    <select id="fromCurrency">
+                        <option value="BRL" selected>🇧🇷 BRL - Real Brasileiro</option>
+                        <option value="USD">🇺🇸 USD - Dólar Americano</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="GBP">🇬🇧 GBP - Libra Esterlina</option>
+                        <option value="JPY">🇯🇵 JPY - Iene Japonês</option>
+                    </select>
+                </div>
+
+                <!-- Swap Button -->
+                <button id="swapBtn" class="swap-btn" title="Trocar moedas">
+                    ⇄ 🎀
+                </button>
+
+                <div class="currency-group">
+                    <label for="toCurrency">Para:</label>
+                    <select id="toCurrency">
+                        <option value="USD" selected>🇺🇸 USD - Dólar Americano</option>
+                        <option value="BRL">🇧🇷 BRL - Real Brasileiro</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="GBP">🇬🇧 GBP - Libra Esterlina</option>
+                        <option value="JPY">🇯🇵 JPY - Iene Japonês</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Section 3: Convert Button (Opcional - conversão automática) -->
+            <button id="convertBtn" class="convert-btn" style="opacity: 0.6;">
+                ✨ Converter Automático ✨
+            </button>
+
+            <!-- Section 4: Loading & Error States -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Buscando taxas de câmbio...</p>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <!-- Section 5: Result Display -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-header">
+                    <span class="exchange-rate" id="exchangeRate"></span>
+                </div>
+
+                <div class="result-main">
+                    <div class="result-item">
+                        <span class="result-label">Você tem:</span>
+                        <div class="result-value" id="fromValue">0,00</div>
+                        <span class="result-currency" id="fromCurrencyLabel">BRL</span>
+                    </div>
+
+                    <div class="result-arrow">→</div>
+
+                    <div class="result-item">
+                        <span class="result-label">Você recebe:</span>
+                        <div class="result-value result-value-primary" id="toValue">0,00</div>
+                        <span class="result-currency" id="toCurrencyLabel">USD</span>
+                    </div>
+                </div>
+
+                <p class="result-timestamp" id="timestamp"></p>
+            </section>
+
+            <!-- Info Footer -->
+            <footer class="info-footer">
+                <p>✨ Dados atualizados em tempo real via API Exchange Rate 💖</p>
+                <p class="small">*Taxas podem variar. Consulte seu banco para valores oficiais. 🎀</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Partículas Hello Kitty flutuando -->
+    <div id="particles" class="particles-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
